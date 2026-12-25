@@ -11,6 +11,9 @@ export const RoleLabels: Record<Role, string> = {
   supervisor: "Supervisor",
 };
 
+/** Texto que se muestra cuando una cuenta no tiene ningún rol. */
+export const NO_ROLE_LABEL = "Sin rol";
+
 /** Indica si el valor recibido corresponde a un rol válido. */
 export function isRole(value: unknown): value is Role {
   return typeof value === "string" && (Roles as readonly string[]).includes(value);

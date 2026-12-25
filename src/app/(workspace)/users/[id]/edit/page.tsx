@@ -3,11 +3,13 @@ import { notFound } from "next/navigation";
 import { Suspense } from "react";
 import { ForbiddenError } from "@/modules/shared/domain/errors";
 import { ForbiddenNotice } from "@/ui/components/forbidden-notice";
+import { FormWithHelp } from "@/ui/components/form-with-help";
 import { LoadingBlock } from "@/ui/components/loading-block";
 import { PageHeader } from "@/ui/components/page-header";
 import { UserForm } from "@/ui/components/user-form";
 import { formatDateTime } from "@/ui/lib/format";
 import { runQuery } from "@/ui/lib/error-routing";
+import { ROLE_HELP } from "@/ui/lib/form-help";
 import { parseId } from "@/ui/lib/search-params";
 import { getContainer, getCurrentProfile } from "@/ui/session/server-session";
 
@@ -34,10 +36,10 @@ async function EditUserContent({ params }: { params: Promise<{ id: string }> }) 
   }
   return (
     <>
-      <p className="muted">
+      <p className="text-secundario">
         Cuenta creada el {formatDateTime(account.dateJoined)} · Último ingreso: {formatDateTime(account.lastLogin, "nunca")}.
       </p>
-      <section className="card">
+      <FormWithHelp helpTitle="Qué puede hacer cada rol" helpItems={ROLE_HELP}>
         <UserForm
           id={account.id}
           isSelf={account.id === profile.id}
@@ -46,11 +48,11 @@ async function EditUserContent({ params }: { params: Promise<{ id: string }> }) 
             username: account.username,
             firstName: account.firstName,
             lastName: account.lastName,
-            role: account.role,
+            role: account.role ?? "",
             isActive: account.isActive,
           }}
         />
-      </section>
+      </FormWithHelp>
     </>
   );
 }
@@ -58,7 +60,7 @@ async function EditUserContent({ params }: { params: Promise<{ id: string }> }) 
 /** Página para editar una cuenta existente. */
 export default function EditUserPage({ params }: { params: Promise<{ id: string }> }) {
   return (
-    <div className="stack-loose">
+    <div className="flex flex-col gap-6">
       <PageHeader title="Editar cuenta" />
       <Suspense fallback={<LoadingBlock />}>
         <EditUserContent params={params} />

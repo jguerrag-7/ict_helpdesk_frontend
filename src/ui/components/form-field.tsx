@@ -1,4 +1,5 @@
 import type { ReactNode } from "react";
+import { ClassNames } from "@/ui/lib/class-names";
 
 /** Propiedades de un campo de formulario con etiqueta visible y errores. */
 interface FormFieldProps {
@@ -16,19 +17,19 @@ export function FormField({ id, label, required, hint, errors, children }: FormF
   const errorId = errors?.length ? `${id}-error` : undefined;
   const describedBy = [hintId, errorId].filter(Boolean).join(" ") || undefined;
   return (
-    <div className="field">
-      <label htmlFor={id} className="field-label">
+    <div className={ClassNames.field}>
+      <label htmlFor={id} className={ClassNames.fieldLabel}>
         {label}
         {required ? <span aria-hidden="true"> *</span> : null}
       </label>
       {hint ? (
-        <p id={hintId} className="field-hint">
+        <p id={hintId} className="text-xs text-secundario">
           {hint}
         </p>
       ) : null}
       {children(describedBy, Boolean(errorId))}
       {errorId ? (
-        <ul id={errorId} className="field-error">
+        <ul id={errorId} className={ClassNames.fieldError}>
           {errors?.map((message) => (
             <li key={message}>{message}</li>
           ))}

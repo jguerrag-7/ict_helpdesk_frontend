@@ -4,10 +4,12 @@ import { Suspense } from "react";
 import { ForbiddenError } from "@/modules/shared/domain/errors";
 import { CategoryForm } from "@/ui/components/category-form";
 import { ForbiddenNotice } from "@/ui/components/forbidden-notice";
+import { FormWithHelp } from "@/ui/components/form-with-help";
 import { LoadingBlock } from "@/ui/components/loading-block";
 import { PageHeader } from "@/ui/components/page-header";
 import { formatDateTime } from "@/ui/lib/format";
 import { runQuery } from "@/ui/lib/error-routing";
+import { CATEGORY_HELP } from "@/ui/lib/form-help";
 import { parseId } from "@/ui/lib/search-params";
 import { getContainer, getCurrentProfile } from "@/ui/session/server-session";
 
@@ -34,18 +36,18 @@ async function EditCategoryContent({ params }: { params: Promise<{ id: string }>
   }
   return (
     <>
-      <p className="muted">
+      <p className="text-secundario">
         Creada el {formatDateTime(category.createdAt)}
         {category.createdByName ? ` por ${category.createdByName}` : ""} · Última actualización el{" "}
         {formatDateTime(category.updatedAt)}
         {category.updatedByName ? ` por ${category.updatedByName}` : ""}.
       </p>
-      <section className="card">
+      <FormWithHelp helpTitle="Consejos" helpItems={CATEGORY_HELP}>
         <CategoryForm
           id={category.id}
           initial={{ name: category.name, description: category.description, isActive: category.isActive }}
         />
-      </section>
+      </FormWithHelp>
     </>
   );
 }
@@ -53,7 +55,7 @@ async function EditCategoryContent({ params }: { params: Promise<{ id: string }>
 /** Página para editar una categoría existente. */
 export default function EditCategoryPage({ params }: { params: Promise<{ id: string }> }) {
   return (
-    <div className="stack-loose">
+    <div className="flex flex-col gap-6">
       <PageHeader title="Editar categoría" />
       <Suspense fallback={<LoadingBlock />}>
         <EditCategoryContent params={params} />

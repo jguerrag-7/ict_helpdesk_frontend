@@ -1,7 +1,7 @@
 import type { AuthRepository, SignInResult } from "@/modules/auth/domain/auth-repository";
 import type { Credentials } from "@/modules/auth/domain/credentials";
 import type { Profile } from "@/modules/auth/domain/profile";
-import { isRole } from "@/modules/auth/domain/role";
+import { isRole, NO_ROLE_LABEL } from "@/modules/auth/domain/role";
 import type { SessionTokens } from "@/modules/auth/domain/session-tokens";
 import type { HttpClient } from "@/modules/shared/infrastructure/http-client";
 
@@ -12,7 +12,7 @@ interface ProfileDto {
   first_name: string;
   last_name: string;
   full_name: string;
-  role: string;
+  role: string | null;
   role_label: string;
   menu: Profile["menu"];
   permissions: Profile["permissions"];
@@ -78,8 +78,8 @@ export class HttpAuthRepository implements AuthRepository {
       lastName: dto.last_name,
       fullName: dto.full_name,
       displayName: dto.first_name || dto.username,
-      role: isRole(dto.role) ? dto.role : "user",
-      roleLabel: dto.role_label,
+      role: isRole(dto.role) ? dto.role : null,
+      roleLabel: dto.role_label || NO_ROLE_LABEL,
       menu: dto.menu.map((entry) => ({ ...entry, path: entry.path.replace(/\/+$/, "") || "/" })),
       permissions: dto.permissions,
     };

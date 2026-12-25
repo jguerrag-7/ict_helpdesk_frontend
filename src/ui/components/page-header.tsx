@@ -1,14 +1,15 @@
 import type { ReactNode } from "react";
+import { ClassNames } from "@/ui/lib/class-names";
 
 /** Encabezado de una sección con su título, descripción y acción principal. */
 export function PageHeader({ title, description, action }: { title: string; description?: string; action?: ReactNode }) {
   return (
-    <header className="page-header">
+    <header className="flex flex-wrap items-end justify-between gap-4">
       <div>
-        <h1 className="title-section">{title}</h1>
-        {description ? <p className="lead">{description}</p> : null}
+        <h1 className={ClassNames.titleSection}>{title}</h1>
+        {description ? <p className={`${ClassNames.lead} mt-1`}>{description}</p> : null}
       </div>
-      {action ? <div className="page-header-action">{action}</div> : null}
+      {action ? <div>{action}</div> : null}
     </header>
   );
 }

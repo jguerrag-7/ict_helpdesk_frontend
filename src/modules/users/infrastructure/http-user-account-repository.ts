@@ -1,4 +1,4 @@
-import { isRole } from "@/modules/auth/domain/role";
+import { isRole, NO_ROLE_LABEL } from "@/modules/auth/domain/role";
 import type { NewUserAccountDraft, UserAccount, UserAccountDraft } from "@/modules/users/domain/user-account";
 import type { UserAccountQuery, UserAccountRepository } from "@/modules/users/domain/user-account-repository";
 import type { AccessTokenProvider } from "@/modules/shared/application/access-token";
@@ -13,7 +13,7 @@ interface UserDto {
   first_name: string;
   last_name: string;
   full_name: string;
-  role: string;
+  role: string | null;
   role_label: string;
   is_active: boolean;
   date_joined: string;
@@ -95,8 +95,8 @@ export class HttpUserAccountRepository implements UserAccountRepository {
       firstName: dto.first_name,
       lastName: dto.last_name,
       fullName: dto.full_name,
-      role: isRole(dto.role) ? dto.role : "user",
-      roleLabel: dto.role_label,
+      role: isRole(dto.role) ? dto.role : null,
+      roleLabel: dto.role_label || NO_ROLE_LABEL,
       isActive: dto.is_active,
       dateJoined: dto.date_joined,
       lastLogin: dto.last_login,

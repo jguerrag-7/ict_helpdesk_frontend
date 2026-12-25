@@ -2,7 +2,7 @@
 
 ## Requisitos
 
-- Node.js 22
+- Node.js 24
 - Backend `ict_helpdesk_backend` en ejecución en `http://localhost:8000`
 
 ## Instalación

@@ -8,7 +8,7 @@ export interface UserAccount {
   readonly firstName: string;
   readonly lastName: string;
   readonly fullName: string;
-  readonly role: Role;
+  readonly role: Role | null;
   readonly roleLabel: string;
   readonly isActive: boolean;
   readonly dateJoined: string;

@@ -32,7 +32,7 @@ export interface Profile {
   readonly lastName: string;
   readonly fullName: string;
   readonly displayName: string;
-  readonly role: Role;
+  readonly role: Role | null;
   readonly roleLabel: string;
   readonly menu: MenuEntry[];
   readonly permissions: Permissions;

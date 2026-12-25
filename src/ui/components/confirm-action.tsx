@@ -3,6 +3,7 @@
 import { useActionState, useId, useRef } from "react";
 import { type FormState, initialFormState } from "@/ui/lib/form-state";
 import { SubmitButton } from "@/ui/components/submit-button";
+import { buttonClass, ClassNames } from "@/ui/lib/class-names";
 
 /** Botón que pide confirmación en un diálogo antes de ejecutar una acción irreversible. */
 export function ConfirmAction({
@@ -25,21 +26,21 @@ export function ConfirmAction({
   const titleId = useId();
   return (
     <>
-      <button type="button" className="button button-ghost-danger" onClick={() => dialogRef.current?.showModal()}>
+      <button type="button" className={buttonClass("ghost-danger", "compact")} onClick={() => dialogRef.current?.showModal()}>
         {triggerLabel}
       </button>
-      <dialog ref={dialogRef} className="dialog" aria-labelledby={titleId}>
-        <h2 id={titleId} className="dialog-title">
+      <dialog ref={dialogRef} className="m-auto w-[min(100%-2rem,30rem)] rounded-bloque border border-borde bg-superficie p-6 text-cuerpo backdrop:bg-noche/55" aria-labelledby={titleId}>
+        <h2 id={titleId} className="text-xl font-bold text-noche">
           {title}
         </h2>
-        <p>{description}</p>
+        <p className="mt-2">{description}</p>
         {state.status === "error" ? (
-          <p className="field-error" role="alert">
+          <p className={`${ClassNames.fieldError} mt-2`} role="alert">
             {state.message}
           </p>
         ) : null}
-        <form action={formAction} className="dialog-actions">
-          <button type="button" className="button button-secondary" onClick={() => dialogRef.current?.close()}>
+        <form action={formAction} className="mt-6 flex flex-wrap justify-end gap-3">
+          <button type="button" className={buttonClass("secondary")} onClick={() => dialogRef.current?.close()}>
             Cancelar
           </button>
           <SubmitButton label={confirmLabel} pendingLabel={pendingLabel} variant="danger" />

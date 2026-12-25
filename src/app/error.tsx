@@ -1,19 +1,16 @@
 "use client";
 
 import { SharedMessages } from "@/modules/shared/domain/messages";
+import { StatusPage } from "@/ui/components/status-page";
+import { buttonClass } from "@/ui/lib/class-names";
 
 /** Página que se muestra cuando ocurre un error inesperado. */
 export default function ErrorPage({ reset }: { error: Error & { digest?: string }; reset: () => void }) {
   return (
-    <main id="main-content" className="status-page">
-      <div className="status-card">
-        <p className="eyebrow">Algo salió mal</p>
-        <h1 className="title-section">No pudimos cargar esta página</h1>
-        <p className="lead">{SharedMessages.unexpected}</p>
-        <button type="button" className="button button-primary" onClick={reset}>
-          Intentar de nuevo
-        </button>
-      </div>
-    </main>
+    <StatusPage eyebrow="Algo salió mal" title="No pudimos cargar esta página" message={SharedMessages.unexpected}>
+      <button type="button" className={buttonClass("primary")} onClick={reset}>
+        Intentar de nuevo
+      </button>
+    </StatusPage>
   );
 }

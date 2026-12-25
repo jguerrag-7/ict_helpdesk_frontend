@@ -11,6 +11,7 @@ import { PageHeader } from "@/ui/components/page-header";
 import { Pagination } from "@/ui/components/pagination";
 import { SearchBar } from "@/ui/components/search-bar";
 import { StatusBadge } from "@/ui/components/status-badge";
+import { buttonClass, ClassNames } from "@/ui/lib/class-names";
 import { runQuery } from "@/ui/lib/error-routing";
 import { formatDateTime } from "@/ui/lib/format";
 import { type RawSearchParams, readPage, readParam } from "@/ui/lib/search-params";
@@ -50,7 +51,7 @@ async function CategoriesContent({ searchParams }: { searchParams: Promise<RawSe
   }
   const notice = NOTICES[readParam(params, "notice")];
   return (
-    <div className="stack-loose">
+    <div className="flex flex-col gap-6">
       <PageHeader
         title="Categorías"
         description={
@@ -60,7 +61,7 @@ async function CategoriesContent({ searchParams }: { searchParams: Promise<RawSe
         }
         action={
           permissions.create ? (
-            <Link href="/categories/new" className="button button-primary">
+            <Link href="/categories/new" className={buttonClass("primary")}>
               Nueva categoría
             </Link>
           ) : undefined
@@ -69,11 +70,11 @@ async function CategoriesContent({ searchParams }: { searchParams: Promise<RawSe
       {notice ? <Notice tone="success">{notice}</Notice> : null}
       <SearchBar action="/categories" search={search} placeholder="Ej.: Impresoras">
         {permissions.update ? (
-          <div className="field">
-            <label htmlFor="status" className="field-label">
+          <div className={ClassNames.filterField}>
+            <label htmlFor="status" className={ClassNames.fieldLabel}>
               Estado
             </label>
-            <select id="status" name="status" defaultValue={status} className="input">
+            <select key={status} id="status" name="status" defaultValue={status} className={ClassNames.input}>
               <option value="">Todas</option>
               <option value="active">Activas</option>
               <option value="inactive">Inactivas</option>
@@ -82,45 +83,45 @@ async function CategoriesContent({ searchParams }: { searchParams: Promise<RawSe
         ) : null}
       </SearchBar>
       {result.items.length === 0 ? (
-        <div className="card empty-state">
-          <p className="title-card">No hay categorías para mostrar</p>
-          <p className="muted">
+        <div className={ClassNames.emptyState}>
+          <p className={ClassNames.titleCard}>No hay categorías para mostrar</p>
+          <p className="text-secundario">
             {search || status ? "Prueba con otra búsqueda o quita los filtros." : "Cuando se cree una categoría, aparecerá aquí."}
           </p>
         </div>
       ) : (
-        <div className="table-wrapper">
-          <table className="table">
-            <caption className="visually-hidden">Listado de categorías</caption>
+        <div className={ClassNames.tableWrapper}>
+          <table className={ClassNames.table}>
+            <caption className="sr-only">Listado de categorías</caption>
             <thead>
               <tr>
-                <th scope="col">Nombre</th>
-                <th scope="col">Descripción</th>
-                <th scope="col">Estado</th>
-                {permissions.update ? <th scope="col">Última actualización</th> : null}
-                {permissions.update || permissions.delete ? <th scope="col">Acciones</th> : null}
+                <th scope="col" className={ClassNames.headCell}>Nombre</th>
+                <th scope="col" className={ClassNames.headCell}>Descripción</th>
+                <th scope="col" className={ClassNames.headCell}>Estado</th>
+                {permissions.update ? <th scope="col" className={ClassNames.headCell}>Última actualización</th> : null}
+                {permissions.update || permissions.delete ? <th scope="col" className={ClassNames.headCell}>Acciones</th> : null}
               </tr>
             </thead>
-            <tbody>
+            <tbody className={ClassNames.tableBody}>
               {result.items.map((category) => (
                 <tr key={category.id}>
-                  <th scope="row">{category.name}</th>
-                  <td className="cell-text">{category.description || <span className="muted">Sin descripción</span>}</td>
-                  <td>
+                  <th scope="row" className={ClassNames.rowHeader}>{category.name}</th>
+                  <td className={`${ClassNames.cell} max-w-90`}>{category.description || <span className="text-secundario">Sin descripción</span>}</td>
+                  <td className={ClassNames.cell}>
                     <StatusBadge active={category.isActive} activeLabel="Activa" inactiveLabel="Inactiva" />
                   </td>
                   {permissions.update ? (
-                    <td>
+                    <td className={ClassNames.cell}>
                       <span>{formatDateTime(category.updatedAt)}</span>
-                      {category.updatedByName ? <span className="cell-meta">por {category.updatedByName}</span> : null}
+                      {category.updatedByName ? <span className={ClassNames.cellMeta}>por {category.updatedByName}</span> : null}
                     </td>
                   ) : null}
                   {permissions.update || permissions.delete ? (
-                    <td>
-                      <div className="row-actions">
+                    <td className={ClassNames.cell}>
+                      <div className={ClassNames.rowActions}>
                         {permissions.update ? (
-                          <Link href={`/categories/${category.id}/edit`} className="button button-secondary button-compact">
-                            Editar<span className="visually-hidden"> {category.name}</span>
+                          <Link href={`/categories/${category.id}/edit`} className={buttonClass("secondary", "compact")}>
+                            Editar<span className="sr-only"> {category.name}</span>
                           </Link>
                         ) : null}
                         {permissions.delete ? (

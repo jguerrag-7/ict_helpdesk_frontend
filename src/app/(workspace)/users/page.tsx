@@ -12,6 +12,7 @@ import { PageHeader } from "@/ui/components/page-header";
 import { Pagination } from "@/ui/components/pagination";
 import { SearchBar } from "@/ui/components/search-bar";
 import { StatusBadge } from "@/ui/components/status-badge";
+import { buttonClass, ClassNames } from "@/ui/lib/class-names";
 import { runQuery } from "@/ui/lib/error-routing";
 import { formatDateTime } from "@/ui/lib/format";
 import { type RawSearchParams, readPage, readParam } from "@/ui/lib/search-params";
@@ -48,13 +49,13 @@ async function UsersContent({ searchParams }: { searchParams: Promise<RawSearchP
   }
   const notice = NOTICES[readParam(params, "notice")];
   return (
-    <div className="stack-loose">
+    <div className="flex flex-col gap-6">
       <PageHeader
         title="Usuarios"
         description="Administra las cuentas y los roles del equipo."
         action={
           permissions.create ? (
-            <Link href="/users/new" className="button button-primary">
+            <Link href="/users/new" className={buttonClass("primary")}>
               Nueva cuenta
             </Link>
           ) : undefined
@@ -62,11 +63,11 @@ async function UsersContent({ searchParams }: { searchParams: Promise<RawSearchP
       />
       {notice ? <Notice tone="success">{notice}</Notice> : null}
       <SearchBar action="/users" search={search} placeholder="Nombre, correo o usuario">
-        <div className="field">
-          <label htmlFor="role" className="field-label">
+        <div className={ClassNames.filterField}>
+          <label htmlFor="role" className={ClassNames.fieldLabel}>
             Rol
           </label>
-          <select id="role" name="role" defaultValue={role ?? ""} className="input">
+          <select key={role ?? ""} id="role" name="role" defaultValue={role ?? ""} className={ClassNames.input}>
             <option value="">Todos</option>
             {Roles.map((item) => (
               <option key={item} value={item}>
@@ -77,46 +78,46 @@ async function UsersContent({ searchParams }: { searchParams: Promise<RawSearchP
         </div>
       </SearchBar>
       {result.items.length === 0 ? (
-        <div className="card empty-state">
-          <p className="title-card">No hay cuentas para mostrar</p>
-          <p className="muted">Prueba con otra búsqueda o quita los filtros.</p>
+        <div className={ClassNames.emptyState}>
+          <p className={ClassNames.titleCard}>No hay cuentas para mostrar</p>
+          <p className="text-secundario">Prueba con otra búsqueda o quita los filtros.</p>
         </div>
       ) : (
-        <div className="table-wrapper">
-          <table className="table">
-            <caption className="visually-hidden">Listado de cuentas</caption>
+        <div className={ClassNames.tableWrapper}>
+          <table className={ClassNames.table}>
+            <caption className="sr-only">Listado de cuentas</caption>
             <thead>
               <tr>
-                <th scope="col">Nombre</th>
-                <th scope="col">Correo electrónico</th>
-                <th scope="col">Rol</th>
-                <th scope="col">Estado</th>
-                <th scope="col">Último ingreso</th>
-                <th scope="col">Acciones</th>
+                <th scope="col" className={ClassNames.headCell}>Nombre</th>
+                <th scope="col" className={ClassNames.headCell}>Correo electrónico</th>
+                <th scope="col" className={ClassNames.headCell}>Rol</th>
+                <th scope="col" className={ClassNames.headCell}>Estado</th>
+                <th scope="col" className={ClassNames.headCell}>Último ingreso</th>
+                <th scope="col" className={ClassNames.headCell}>Acciones</th>
               </tr>
             </thead>
-            <tbody>
+            <tbody className={ClassNames.tableBody}>
               {result.items.map((account) => {
                 const isSelf = account.id === profile.id;
                 return (
                   <tr key={account.id}>
-                    <th scope="row">
+                    <th scope="row" className={ClassNames.rowHeader}>
                       <span>{account.fullName || account.username}</span>
-                      <span className="cell-meta">{account.username}</span>
+                      <span className={ClassNames.cellMeta}>{account.username}</span>
                     </th>
-                    <td>{account.email}</td>
-                    <td>
-                      <span className="badge badge-info">{account.roleLabel}</span>
+                    <td className={ClassNames.cell}>{account.email}</td>
+                    <td className={ClassNames.cell}>
+                      <span className={account.role ? ClassNames.badgeInfo : ClassNames.badgeMuted}>{account.roleLabel}</span>
                     </td>
-                    <td>
+                    <td className={ClassNames.cell}>
                       <StatusBadge active={account.isActive} activeLabel="Activa" inactiveLabel="Inactiva" />
                     </td>
-                    <td>{formatDateTime(account.lastLogin, "Nunca")}</td>
-                    <td>
-                      <div className="row-actions">
+                    <td className={ClassNames.cell}>{formatDateTime(account.lastLogin, "Nunca")}</td>
+                    <td className={ClassNames.cell}>
+                      <div className={ClassNames.rowActions}>
                         {permissions.update ? (
-                          <Link href={`/users/${account.id}/edit`} className="button button-secondary button-compact">
-                            Editar<span className="visually-hidden"> {account.email}</span>
+                          <Link href={`/users/${account.id}/edit`} className={buttonClass("secondary", "compact")}>
+                            Editar<span className="sr-only"> {account.email}</span>
                           </Link>
                         ) : null}
                         {permissions.delete && account.isActive && !isSelf ? (

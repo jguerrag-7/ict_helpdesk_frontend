@@ -35,8 +35,8 @@ export const viewport: Viewport = {
 export default function RootLayout({ children }: { children: ReactNode }) {
   return (
     <html lang="es" className={poppins.variable}>
-      <body>
-        <a href="#main-content" className="skip-link">
+      <body className="min-h-screen bg-pagina font-sans text-sm text-cuerpo">
+        <a href="#main-content" className="absolute -top-25 left-4 z-10 rounded-boton bg-superficie px-4 py-2.5 font-semibold text-marino underline focus:top-4">
           Saltar al contenido
         </a>
         {children}

@@ -12,7 +12,7 @@ export function BrandLogo({ width = 220, priority = false }: { width?: number; p
       height={height}
       priority={priority}
       unoptimized
-      className="brand-logo"
+      className="object-contain"
     />
   );
 }

@@ -6,6 +6,11 @@ const nextConfig: NextConfig = {
   cacheComponents: true,
   partialPrefetching: true,
   poweredByHeader: false,
+  turbopack: {
+    rules: {
+      "*.css": { loaders: ["@tailwindcss/turbopack"] },
+    },
+  },
   async rewrites() {
     return [
       { source: "/static/brand/:path*", destination: `${apiBaseUrl}/static/brand/:path*` },
