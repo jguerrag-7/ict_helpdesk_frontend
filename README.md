@@ -22,6 +22,17 @@ npm run dev
 
 Abrir `http://localhost:3000`.
 
+## Origen de las categorías
+
+`CATEGORIES_ADAPTER` en `.env.local` elige el adaptador del puerto de categorías. Hay que reiniciar el cliente después de cambiarlo.
+
+| Valor | Origen |
+|---|---|
+| `http` (por defecto) | API de Django |
+| `memory` | Datos ficticios del propio cliente; los cambios se pierden al reiniciarlo |
+
+El inicio de sesión y las cuentas usan siempre la API de Django.
+
 ## Verificación
 
 ```bash
